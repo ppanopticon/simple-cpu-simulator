@@ -79,6 +79,151 @@ cpu.loadProgram(program.assemble());
 // The program is now loaded and ready to execute
 ```
 
+### Program Execution
+
+The SimpleCPU simulator provides several methods for executing programs:
+
+- **run()**: Starts the CPU execution asynchronously at the configured speed. Returns a promise that resolves when the CPU stops executing.
+- **pause()**: Pauses the CPU execution while retaining its current state.
+- **resume()**: Resumes the CPU execution after a pause.
+- **stop()**: Stops the CPU execution and resets its state.
+- **step()**: Executes a single instruction cycle and then pauses, which is useful for stepping through a program.
+
+The execution speed can be configured using the `speed` property, which specifies the delay in milliseconds between instruction cycles. Lower values result in faster execution.
+
+#### Example: Running a Program
+
+```typescript
+import { CPU, Program, OpCode } from './models';
+
+// Create a program
+const program = Program.createExample();
+
+// Create a CPU and load the program
+const cpu = new CPU();
+cpu.loadProgram(program.assemble());
+
+// Set the execution speed (milliseconds per instruction cycle)
+cpu.speed = 100; // 100ms per instruction cycle (10 instructions per second)
+
+// Run the CPU asynchronously
+async function runCPU() {
+  console.log('Starting CPU execution...');
+  await cpu.run();
+  console.log('CPU execution completed.');
+  console.log('Final CPU state:');
+  console.log(cpu.toString());
+}
+
+// Call the async function
+runCPU();
+```
+
+#### Example: Stepping Through a Program
+
+```typescript
+import { CPU, Program, OpCode } from './models';
+
+// Create a program
+const program = Program.createExample();
+
+// Create a CPU and load the program
+const cpu = new CPU();
+cpu.loadProgram(program.assemble());
+
+// Step through the program
+console.log('Stepping through the program...');
+let step = 1;
+while (cpu.step()) {
+  console.log(`Step ${step++}:`);
+  console.log(cpu.toString());
+}
+console.log('Program execution completed.');
+```
+
+### Observable Mechanism for UI Integration
+
+The SimpleCPU simulator uses RxJS Observables to communicate CPU state changes to the UI. This allows the UI to react to changes in the CPU state without polling.
+
+The following observables are available:
+
+- **stateObservable**: Emits the CPU state (READY, RUNNING, HALTED, ERROR) whenever it changes.
+- **phaseObservable**: Emits the CPU phase (FETCH, DECODE, EXECUTE, IDLE) whenever it changes.
+- **pcObservable**: Emits the program counter value whenever it changes.
+- **registersObservable**: Emits the registers array whenever any register value changes.
+- **memoryObservable**: Emits memory changes as objects with `address` and `value` properties.
+- **errorObservable**: Emits error messages whenever an error occurs.
+
+#### Example: Subscribing to CPU State Changes
+
+```typescript
+import { CPU, Program, OpCode, CpuState, CpuPhase } from './models';
+
+// Create a CPU
+const cpu = new CPU();
+
+// Subscribe to CPU state changes
+cpu.stateObservable.subscribe(state => {
+  console.log(`CPU state changed: ${CpuState[state]}`);
+  
+  // Update UI based on the new state
+  if (state === CpuState.RUNNING) {
+    // Update UI to show that the CPU is running
+  } else if (state === CpuState.HALTED) {
+    // Update UI to show that the CPU has halted
+  } else if (state === CpuState.ERROR) {
+    // Update UI to show that an error has occurred
+  }
+});
+
+// Subscribe to CPU phase changes
+cpu.phaseObservable.subscribe(phase => {
+  console.log(`CPU phase changed: ${CpuPhase[phase]}`);
+  
+  // Update UI based on the new phase
+  if (phase === CpuPhase.FETCH) {
+    // Highlight the fetch phase in the UI
+  } else if (phase === CpuPhase.DECODE) {
+    // Highlight the decode phase in the UI
+  } else if (phase === CpuPhase.EXECUTE) {
+    // Highlight the execute phase in the UI
+  }
+});
+
+// Subscribe to program counter changes
+cpu.pcObservable.subscribe(pc => {
+  console.log(`Program counter changed: ${pc}`);
+  
+  // Update the program counter display in the UI
+});
+
+// Subscribe to register changes
+cpu.registersObservable.subscribe(registers => {
+  console.log('Registers changed:');
+  
+  // Update the register display in the UI
+  for (const register of registers) {
+    console.log(`  ${register.toString()}`);
+  }
+});
+
+// Subscribe to memory changes
+cpu.memoryObservable.subscribe(change => {
+  console.log(`Memory changed: [${change.address}] = ${change.value}`);
+  
+  // Update the memory display in the UI
+});
+
+// Subscribe to error messages
+cpu.errorObservable.subscribe(error => {
+  if (error) {
+    console.error(`CPU error: ${error}`);
+    
+    // Display the error message in the UI
+  }
+});
+```
+
 ## Development server
 
 To start a local development server, run:
