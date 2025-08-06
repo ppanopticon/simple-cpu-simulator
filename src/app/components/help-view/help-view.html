@@ -114,16 +114,6 @@
           <td>Subtract Rz from Ry, store result in Rx</td>
         </tr>
         <tr>
-          <td>MUL</td>
-          <td>MUL Rx, Ry, Rz</td>
-          <td>Multiply Ry by Rz, store result in Rx</td>
-        </tr>
-        <tr>
-          <td>DIV</td>
-          <td>DIV Rx, Ry, Rz</td>
-          <td>Divide Ry by Rz, store result in Rx</td>
-        </tr>
-        <tr>
           <td>INC</td>
           <td>INC Rx</td>
           <td>Increment value in register Rx</td>
@@ -165,6 +155,29 @@
           <td>NOT</td>
           <td>NOT Rx</td>
           <td>Bitwise NOT of Rx, store result in Rx</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Comparison Instructions</h3>
+    <table class="instruction-table">
+      <thead>
+        <tr>
+          <th>Instruction</th>
+          <th>Format</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>CMP</td>
+          <td>CMP Rx, Ry</td>
+          <td>Compare registers Rx and Ry by computing Rx - Ry and setting flags based on the result: Zero flag if Rx = Ry, Negative flag if Rx < Ry. The result is not stored.</td>
+        </tr>
+        <tr>
+          <td>CMPI</td>
+          <td>CMPI Rx, value</td>
+          <td>Compare register Rx with immediate value by computing Rx - value and setting flags based on the result: Zero flag if Rx = value, Negative flag if Rx < value. The result is not stored.</td>
         </tr>
       </tbody>
     </table>
@@ -293,14 +306,36 @@ loop:
   LOADI R3, 0     ; Initialize counter
 
 loop:
-  SUB R4, R3, R1  ; Subtract counter from multiplier
-  JZ done         ; If result is zero, we're done
+  CMP R3, R1      ; Compare counter with multiplier
+  JZ done         ; If counter equals multiplier, we're done
   ADD R2, R2, R0  ; Add multiplicand to result
   INC R3          ; Increment counter
   JMP loop        ; Repeat
 
 done:
   STORE R2, 100   ; Store result in memory
+  HALT            ; Stop execution
+</pre>
+
+    <h3>Example 4: Finding the Maximum of Two Numbers</h3>
+    <pre class="code-example">
+; Find the maximum of two numbers
+; Compares two numbers and stores the larger one in memory
+
+  LOADI R0, 42    ; First number
+  LOADI R1, 27    ; Second number
+
+  CMP R0, R1      ; Compare R0 with R1
+  JLT use_r1      ; If R0 < R1, jump to use_r1
+
+  ; R0 is greater than or equal to R1
+  STORE R0, 100   ; Store R0 in memory
+  JMP done        ; Jump to done
+
+use_r1:
+  STORE R1, 100   ; Store R1 in memory
+
+done:
   HALT            ; Stop execution
 </pre>
   </div>

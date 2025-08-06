@@ -11,8 +11,6 @@ export enum OpCode {
   // Arithmetic instructions
   ADD = 10,    // Add
   SUB = 11,    // Subtract
-  MUL = 12,    // Multiply
-  DIV = 13,    // Divide
   INC = 14,    // Increment register
   DEC = 15,    // Decrement register
 
@@ -21,6 +19,10 @@ export enum OpCode {
   OR = 21,     // Logical OR
   XOR = 22,    // Logical XOR
   NOT = 23,    // Logical NOT
+
+  // Comparison instructions
+  CMP = 25,    // Compare registers
+  CMPI = 26,   // Compare register with immediate value
 
   // Control flow instructions
   JMP = 30,    // Unconditional jump
@@ -181,12 +183,12 @@ export class InstructionUtil {
       case OpCode.MOV:
       case OpCode.LOAD:
       case OpCode.STORE:
+      case OpCode.CMP:
+      case OpCode.CMPI:
         return 2;
 
       case OpCode.ADD:
       case OpCode.SUB:
-      case OpCode.MUL:
-      case OpCode.DIV:
       case OpCode.AND:
       case OpCode.OR:
       case OpCode.XOR:
@@ -236,15 +238,15 @@ export class InstructionUtil {
         return "LOAD Rx, addr";
       case OpCode.STORE:
         return "STORE Rx, addr";
+      case OpCode.CMP:
+        return "CMP Rx, Ry";
+      case OpCode.CMPI:
+        return "CMPI Rx, value";
 
       case OpCode.ADD:
         return "ADD Rx, Ry, Rz";
       case OpCode.SUB:
         return "SUB Rx, Ry, Rz";
-      case OpCode.MUL:
-        return "MUL Rx, Ry, Rz";
-      case OpCode.DIV:
-        return "DIV Rx, Ry, Rz";
       case OpCode.AND:
         return "AND Rx, Ry, Rz";
       case OpCode.OR:

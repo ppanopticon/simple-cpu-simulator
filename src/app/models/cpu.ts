@@ -352,12 +352,6 @@ export class CPU {
         case OpCode.SUB:
           this.executeSubtract(instruction);
           break;
-        case OpCode.MUL:
-          this.executeMultiply(instruction);
-          break;
-        case OpCode.DIV:
-          this.executeDivide(instruction);
-          break;
         case OpCode.INC:
           this.executeIncrement(instruction);
           break;
@@ -377,6 +371,14 @@ export class CPU {
           break;
         case OpCode.NOT:
           this.executeNot(instruction);
+          break;
+
+        // Comparison instructions
+        case OpCode.CMP:
+          this.executeCompare(instruction);
+          break;
+        case OpCode.CMPI:
+          this.executeCompareImmediate(instruction);
           break;
 
         // Control flow instructions
@@ -630,63 +632,6 @@ export class CPU {
     this.setNegativeFlag(result);
   }
 
-  /**
-   * Executes the MUL instruction.
-   * Multiplies the values in two registers and stores the result in a third register.
-   *
-   * @param instruction The instruction to execute
-   */
-  private executeMultiply(instruction: AssembledInstruction): void {
-    const destRegisterIndex = instruction.operand1;
-    const src1RegisterIndex = instruction.operand2;
-    const src2RegisterIndex = instruction.operand3;
-
-    // Read the values from the source registers
-    const value1 = this.getRegister(src1RegisterIndex).value;
-    const value2 = this.getRegister(src2RegisterIndex).value;
-
-    // Perform the multiplication
-    const result = value1 * value2;
-
-    // Store the result in the destination register
-    this.getRegister(destRegisterIndex).value = result;
-
-    // Set flags based on the result
-    this.setZeroFlag(result);
-    this.setNegativeFlag(result);
-  }
-
-  /**
-   * Executes the DIV instruction.
-   * Divides the value in the second register by the value in the third register
-   * and stores the result in the first register.
-   *
-   * @param instruction The instruction to execute
-   */
-  private executeDivide(instruction: AssembledInstruction): void {
-    const destRegisterIndex = instruction.operand1;
-    const src1RegisterIndex = instruction.operand2;
-    const src2RegisterIndex = instruction.operand3;
-
-    // Read the values from the source registers
-    const value1 = this.getRegister(src1RegisterIndex).value;
-    const value2 = this.getRegister(src2RegisterIndex).value;
-
-    // Check for division by zero
-    if (value2 === 0) {
-      throw new Error('Division by zero');
-    }
-
-    // Perform the division
-    const result = Math.floor(value1 / value2); // Integer division
-
-    // Store the result in the destination register
-    this.getRegister(destRegisterIndex).value = result;
-
-    // Set flags based on the result
-    this.setZeroFlag(result);
-    this.setNegativeFlag(result);
-  }
 
   /**
    * Executes the INC instruction.
@@ -904,6 +849,49 @@ export class CPU {
       // Set the program counter to the jump address
       this.updatePC(address);
     }
+  }
+
+  /**
+   * Executes the CMP instruction.
+   * Compares two register values and sets flags accordingly.
+   *
+   * @param instruction The instruction to execute
+   */
+  private executeCompare(instruction: AssembledInstruction): void {
+    const reg1Index = instruction.operand1;
+    const reg2Index = instruction.operand2;
+
+    // Read the values from the registers
+    const value1 = this.getRegister(reg1Index).value;
+    const value2 = this.getRegister(reg2Index).value;
+
+    // Compute the difference (but don't store it)
+    const result = value1 - value2;
+
+    // Set flags based on the result
+    this.setZeroFlag(result);
+    this.setNegativeFlag(result);
+  }
+
+  /**
+   * Executes the CMPI instruction.
+   * Compares a register value with an immediate value and sets flags accordingly.
+   *
+   * @param instruction The instruction to execute
+   */
+  private executeCompareImmediate(instruction: AssembledInstruction): void {
+    const regIndex = instruction.operand1;
+    const immediateValue = instruction.operand2;
+
+    // Read the value from the register
+    const registerValue = this.getRegister(regIndex).value;
+
+    // Compute the difference (but don't store it)
+    const result = registerValue - immediateValue;
+
+    // Set flags based on the result
+    this.setZeroFlag(result);
+    this.setNegativeFlag(result);
   }
 
   /**
