@@ -1,5 +1,8 @@
 <div class="cpu-simulator-container">
-  <h1>Informatiklabor: SimpleCPU Simulator</h1>
+  <div class="header-container">
+    <h1>Informatiklabor: SimpleCPU Simulator</h1>
+    <a routerLink="/help" class="help-button">Help</a>
+  </div>
   <div class="simulator-layout">
     <div class="control-panel-container">
       <app-cpu-control-panel [cpuService]="cpuService"></app-cpu-control-panel>

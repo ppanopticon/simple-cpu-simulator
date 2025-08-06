@@ -1,0 +1,357 @@
+<div class="help-container">
+  <div class="help-header">
+    <h1>SimpleCPU Documentation</h1>
+    <a routerLink="/" class="back-button">Back to Simulator</a>
+  </div>
+
+  <div class="table-of-contents">
+    <h2>Contents</h2>
+    <ul>
+      <li><a href="#basics">CPU Basics</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#instruction-set">Instruction Set</a></li>
+      <li><a href="#assembly-language">Assembly Language</a></li>
+      <li><a href="#examples">Usage Examples</a></li>
+      <li><a href="#simulator">Using the Simulator</a></li>
+    </ul>
+  </div>
+
+  <div class="section" id="basics">
+    <h2>CPU Basics</h2>
+    <p>
+      The SimpleCPU (SCPU) is a simplified CPU model designed for educational purposes. It implements the fundamental
+      components and operations of a real CPU without the complexity of modern architectures like x86 or ARM.
+    </p>
+    <p>
+      The CPU operates using the classic fetch-decode-execute cycle:
+    </p>
+    <ol>
+      <li><strong>Fetch</strong>: The CPU retrieves the next instruction from memory at the address stored in the Program Counter (PC).</li>
+      <li><strong>Decode</strong>: The CPU interprets the instruction to determine what operation to perform.</li>
+      <li><strong>Execute</strong>: The CPU performs the operation specified by the instruction.</li>
+    </ol>
+    <p>
+      After executing an instruction, the cycle repeats with the next instruction, unless a jump or halt instruction is encountered.
+    </p>
+  </div>
+
+  <div class="section" id="architecture">
+    <h2>Architecture</h2>
+    <p>
+      The SimpleCPU has the following components:
+    </p>
+    <ul>
+      <li><strong>Registers</strong>: 8 general-purpose registers (R0-R7) for storing data during computation.</li>
+      <li><strong>Special Registers</strong>:
+        <ul>
+          <li><strong>PC (Program Counter)</strong>: Points to the next instruction to execute.</li>
+          <li><strong>IR (Instruction Register)</strong>: Holds the current instruction being executed.</li>
+          <li><strong>FLAGS</strong>: Contains status flags (Zero, Negative) that are set based on operation results.</li>
+        </ul>
+      </li>
+      <li><strong>Memory</strong>: 256 memory locations (addresses 0-255) for storing both instructions and data.</li>
+      <li><strong>ALU (Arithmetic Logic Unit)</strong>: Performs arithmetic and logical operations.</li>
+    </ul>
+  </div>
+
+  <div class="section" id="instruction-set">
+    <h2>Instruction Set</h2>
+    <p>
+      The SimpleCPU supports the following instruction categories:
+    </p>
+
+    <h3>Data Movement Instructions</h3>
+    <table class="instruction-table">
+      <thead>
+        <tr>
+          <th>Instruction</th>
+          <th>Format</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>LOAD</td>
+          <td>LOAD Rx, addr</td>
+          <td>Load value from memory address into register Rx</td>
+        </tr>
+        <tr>
+          <td>STORE</td>
+          <td>STORE Rx, addr</td>
+          <td>Store value from register Rx into memory address</td>
+        </tr>
+        <tr>
+          <td>LOADI</td>
+          <td>LOADI Rx, value</td>
+          <td>Load immediate value into register Rx</td>
+        </tr>
+        <tr>
+          <td>MOV</td>
+          <td>MOV Rx, Ry</td>
+          <td>Copy value from register Ry to register Rx</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Arithmetic Instructions</h3>
+    <table class="instruction-table">
+      <thead>
+        <tr>
+          <th>Instruction</th>
+          <th>Format</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ADD</td>
+          <td>ADD Rx, Ry, Rz</td>
+          <td>Add Ry and Rz, store result in Rx</td>
+        </tr>
+        <tr>
+          <td>SUB</td>
+          <td>SUB Rx, Ry, Rz</td>
+          <td>Subtract Rz from Ry, store result in Rx</td>
+        </tr>
+        <tr>
+          <td>MUL</td>
+          <td>MUL Rx, Ry, Rz</td>
+          <td>Multiply Ry by Rz, store result in Rx</td>
+        </tr>
+        <tr>
+          <td>DIV</td>
+          <td>DIV Rx, Ry, Rz</td>
+          <td>Divide Ry by Rz, store result in Rx</td>
+        </tr>
+        <tr>
+          <td>INC</td>
+          <td>INC Rx</td>
+          <td>Increment value in register Rx</td>
+        </tr>
+        <tr>
+          <td>DEC</td>
+          <td>DEC Rx</td>
+          <td>Decrement value in register Rx</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Logical Instructions</h3>
+    <table class="instruction-table">
+      <thead>
+        <tr>
+          <th>Instruction</th>
+          <th>Format</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>AND</td>
+          <td>AND Rx, Ry, Rz</td>
+          <td>Bitwise AND of Ry and Rz, store result in Rx</td>
+        </tr>
+        <tr>
+          <td>OR</td>
+          <td>OR Rx, Ry, Rz</td>
+          <td>Bitwise OR of Ry and Rz, store result in Rx</td>
+        </tr>
+        <tr>
+          <td>XOR</td>
+          <td>XOR Rx, Ry, Rz</td>
+          <td>Bitwise XOR of Ry and Rz, store result in Rx</td>
+        </tr>
+        <tr>
+          <td>NOT</td>
+          <td>NOT Rx</td>
+          <td>Bitwise NOT of Rx, store result in Rx</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Control Flow Instructions</h3>
+    <table class="instruction-table">
+      <thead>
+        <tr>
+          <th>Instruction</th>
+          <th>Format</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>JMP</td>
+          <td>JMP addr</td>
+          <td>Unconditional jump to address</td>
+        </tr>
+        <tr>
+          <td>JZ</td>
+          <td>JZ addr</td>
+          <td>Jump to address if zero flag is set</td>
+        </tr>
+        <tr>
+          <td>JNZ</td>
+          <td>JNZ addr</td>
+          <td>Jump to address if zero flag is not set</td>
+        </tr>
+        <tr>
+          <td>JGT</td>
+          <td>JGT addr</td>
+          <td>Jump to address if greater than (negative flag not set and zero flag not set)</td>
+        </tr>
+        <tr>
+          <td>JLT</td>
+          <td>JLT addr</td>
+          <td>Jump to address if less than (negative flag is set)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Special Instructions</h3>
+    <table class="instruction-table">
+      <thead>
+        <tr>
+          <th>Instruction</th>
+          <th>Format</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>NOP</td>
+          <td>NOP</td>
+          <td>No operation (do nothing)</td>
+        </tr>
+        <tr>
+          <td>HALT</td>
+          <td>HALT</td>
+          <td>Halt execution</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section" id="assembly-language">
+    <h2>Assembly Language</h2>
+    <p>
+      The SimpleCPU simulator includes a parser that can load programs from assembly code text. The assembly language syntax is as follows:
+    </p>
+    <ul>
+      <li><strong>Instructions</strong>: Instructions follow the format specified in the instruction set. For example, <code>ADD R0, R1, R2</code> adds the values in registers R1 and R2 and stores the result in register R0.</li>
+      <li><strong>Labels</strong>: Labels are defined with a colon (e.g., <code>loop:</code>) and can be used as targets for jump instructions (e.g., <code>JMP loop</code>).</li>
+      <li><strong>Comments</strong>: Comments start with a semicolon (e.g., <code>; This is a comment</code>) and continue to the end of the line.</li>
+      <li><strong>Whitespace</strong>: Whitespace (spaces, tabs) is ignored except as a separator between tokens.</li>
+      <li><strong>Registers</strong>: Registers are specified as R0 through R7 (e.g., <code>R0</code>, <code>R1</code>, etc.).</li>
+      <li><strong>Numbers</strong>: Numbers are specified as decimal integers (e.g., <code>10</code>, <code>42</code>, etc.).</li>
+    </ul>
+  </div>
+
+  <div class="section" id="examples">
+    <h2>Usage Examples</h2>
+
+    <h3>Example 1: Countdown Program</h3>
+    <pre class="code-example">
+; Simple countdown program
+; Counts from 10 down to 0 and stores the result in memory
+
+start:
+  LOADI R0, 10    ; Load the value 10 into register R0
+  LOADI R1, 0     ; Initialize counter in R1
+  LOADI R2, 100   ; Memory address to store the result
+
+loop:
+  STORE R0, R2    ; Store the current value in memory
+  INC R2          ; Increment memory address
+  INC R1          ; Increment counter
+  DEC R0          ; Decrement value
+  JNZ loop        ; If R0 is not zero, jump back to loop
+
+  STORE R1, 200   ; Store the final counter value at address 200
+  HALT            ; Stop execution
+</pre>
+
+    <h3>Example 2: Addition Program</h3>
+    <pre class="code-example">
+; Simple addition program
+; Adds two numbers and stores the result
+
+  LOADI R0, 25    ; Load first number
+  LOADI R1, 17    ; Load second number
+  ADD R2, R0, R1  ; Add R0 and R1, store in R2
+  STORE R2, 100   ; Store result in memory address 100
+  HALT            ; Stop execution
+</pre>
+
+    <h3>Example 3: Multiplication by Addition</h3>
+    <pre class="code-example">
+; Multiplication by repeated addition
+; Multiplies R0 by R1 and stores result in R2
+
+  LOADI R0, 5     ; First number (multiplicand)
+  LOADI R1, 7     ; Second number (multiplier)
+  LOADI R2, 0     ; Initialize result to 0
+  LOADI R3, 0     ; Initialize counter
+
+loop:
+  SUB R4, R3, R1  ; Subtract counter from multiplier
+  JZ done         ; If result is zero, we're done
+  ADD R2, R2, R0  ; Add multiplicand to result
+  INC R3          ; Increment counter
+  JMP loop        ; Repeat
+
+done:
+  STORE R2, 100   ; Store result in memory
+  HALT            ; Stop execution
+</pre>
+  </div>
+
+  <div class="section" id="simulator">
+    <h2>Using the Simulator</h2>
+    <p>
+      The SimpleCPU simulator provides a user interface for writing, loading, and executing assembly programs. Here's how to use it:
+    </p>
+
+    <h3>Program Editor</h3>
+    <p>
+      The Program Editor allows you to write assembly code for the SimpleCPU. You can:
+    </p>
+    <ul>
+      <li>Write your own assembly code in the text area</li>
+      <li>Load an example program using the "Load Example" button</li>
+      <li>Clear the editor using the "Clear Editor" button</li>
+      <li>Load your program into the CPU using the "Load Program" button</li>
+    </ul>
+
+    <h3>CPU Control</h3>
+    <p>
+      The CPU Control panel allows you to control the execution of your program. You can:
+    </p>
+    <ul>
+      <li><strong>Run</strong>: Start executing the program continuously</li>
+      <li><strong>Pause</strong>: Pause the execution</li>
+      <li><strong>Resume</strong>: Resume execution after pausing</li>
+      <li><strong>Step</strong>: Execute a single instruction</li>
+      <li><strong>Stop</strong>: Stop execution and reset the CPU</li>
+      <li><strong>Execution Speed</strong>: Adjust the speed of execution using the slider</li>
+    </ul>
+
+    <h3>Registers</h3>
+    <p>
+      The Registers panel shows the current values of all registers in the CPU. This includes:
+    </p>
+    <ul>
+      <li>Special registers (PC, IR, FLAGS)</li>
+      <li>General purpose registers (R0-R7)</li>
+    </ul>
+
+    <h3>Memory</h3>
+    <p>
+      The Memory panel shows the contents of the CPU's memory. You can:
+    </p>
+    <ul>
+      <li>View memory contents in different formats (decimal, hexadecimal)</li>
+      <li>Navigate through memory using the Previous and Next buttons</li>
+      <li>Jump to the current PC location using the "Jump to PC" button</li>
+    </ul>
+  </div>
+</div>
