@@ -1,6 +1,30 @@
-# InformatiklaborSimpleCpu
+# InformatiklaborSimpleCpu - SimpleCPU Simulator
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.4.
+
+## Project Overview
+
+This is a TypeScript/Angular application for simulating a simple CPU (SimpleCPU or SCPU) for educational purposes. The simulator visualizes the components of a CPU (program counter, registers, memory, phases of the fetch-decode-execute cycle, etc.) and allows programming using a simple assembly language.
+
+### Model Classes
+
+The following model classes have been implemented:
+
+- **Register** - Represents a CPU register that can hold a numeric value
+- **Memory** - Represents the CPU's memory for storing instructions and data
+- **Instruction** - Defines the instruction set for the SimpleCPU
+- **CPU** - Represents the CPU with its components (PC, registers, memory, etc.)
+- **Program** - Represents a sequence of instructions that can be loaded into the CPU
+
+### Instruction Set
+
+The SimpleCPU supports the following instruction categories:
+
+- **Data Movement Instructions**: LOAD, STORE, LOADI, MOV
+- **Arithmetic Instructions**: ADD, SUB, MUL, DIV, INC, DEC
+- **Logical Instructions**: AND, OR, XOR, NOT
+- **Control Flow Instructions**: JMP, JZ, JNZ, JGT, JLT
+- **Special Instructions**: NOP, HALT
 
 ## Development server
 
