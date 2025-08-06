@@ -1,0 +1,47 @@
+<div class="memory-visualization">
+  <!-- Memory navigation controls -->
+  <div class="memory-controls">
+    <button (click)="scrollUp()" class="btn btn-secondary">
+      ⬆️ Previous
+    </button>
+
+    <div class="address-jump">
+      <button (click)="jumpToPC()" class="btn btn-primary">
+        Jump to PC
+      </button>
+
+      <div class="address-range">
+        Showing addresses: {{ formatHex(startAddress, 4) }} - {{ formatHex(startAddress + displayCount - 1, 4) }}
+      </div>
+    </div>
+
+    <button (click)="scrollDown()" class="btn btn-secondary">
+      Next ⬇️
+    </button>
+  </div>
+
+  <!-- Memory cells grid -->
+  <div class="memory-grid">
+    <table class="memory-table">
+      <thead>
+        <tr>
+          <th>Address</th>
+          <th>Hex</th>
+          <th>Decimal</th>
+          <th>Instruction</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let cell of memoryCells" [class.pc-highlight]="cell.isPC">
+          <td class="address-cell">{{ formatHex(cell.address, 4) }}</td>
+          <td class="value-cell">{{ formatHex(cell.value, 8) }}</td>
+          <td class="value-cell">{{ cell.value }}</td>
+          <td class="instruction-cell">
+            <!-- Display instruction if this is code -->
+            <span *ngIf="cell.isPC">Current PC</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

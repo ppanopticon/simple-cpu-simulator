@@ -286,16 +286,12 @@ export class CPU {
     this.setPhase(CpuPhase.FETCH);
 
     try {
-      // Read the instruction from memory at the address pointed to by the program counter
-      const instructionValue = this._memory.read(this._pc.value);
-
-      // Store the instruction in the instruction register
-      this._ir.value = instructionValue;
+      // Read the instruction from memory at the address pointed to by the program counter amd store the instruction in the instruction register
+      this._ir.value = this._memory.read(this._pc.value);
 
       // Increment the program counter
       this.updatePC(this._pc.value + 1);
-    } catch (error) {
-      // Handle any errors (e.g., memory access out of bounds)
+    } catch (error: any) {
       this.setError(`Fetch error: ${error.message}`);
       this.setState(CpuState.ERROR);
     }
@@ -313,9 +309,8 @@ export class CPU {
 
     try {
       // Create an AssembledInstruction from the value in the instruction register
-      const instruction = AssembledInstruction.fromValue(this._ir.value);
-      return instruction;
-    } catch (error) {
+      return AssembledInstruction.fromValue(this._ir.value);
+    } catch (error: any) {
       // Handle any errors (e.g., invalid instruction)
       this.setError(`Decode error: ${error.message}`);
       this.setState(CpuState.ERROR);
@@ -410,14 +405,15 @@ export class CPU {
           break;
 
         default:
-          throw new Error(`Unknown opcode: ${instruction.opcode}`);
+          this.setError('Execute error; unknown opcode: ' + instruction.value);
+          this.setState(CpuState.ERROR);
       }
 
       // Notify observers of register changes
       this.updateRegisters();
-    } catch (error) {
+    } catch (error: any) {
       // Handle any errors during execution
-      this.setError(`Execute error: ${error.message}`);
+      this.setError(`Decode error: ${error.message}`);
       this.setState(CpuState.ERROR);
     }
   }
@@ -477,7 +473,7 @@ export class CPU {
    */
   private executeCycle(): boolean {
     // Check if the CPU is in a state where it can execute instructions
-    if (this._state !== CpuState.RUNNING) {
+    if (this.state !== CpuState.RUNNING) {
       return false;
     }
 
@@ -485,7 +481,7 @@ export class CPU {
     this.fetch();
 
     // If an error occurred during fetch, stop execution
-    if (this._state === CpuState.ERROR) {
+    if (this.state !== CpuState.RUNNING) {
       return false;
     }
 
@@ -493,7 +489,7 @@ export class CPU {
     const instruction = this.decode();
 
     // If an error occurred during decode, stop execution
-    if (this._state === CpuState.ERROR) {
+    if (this.state !== CpuState.RUNNING) {
       return false;
     }
 
@@ -501,7 +497,7 @@ export class CPU {
     this.execute(instruction);
 
     // If the CPU is halted or an error occurred during execution, stop execution
-    return this._state === CpuState.RUNNING;
+    return this.state === CpuState.RUNNING;
   }
 
   /**

@@ -1,0 +1,32 @@
+<div class="program-editor">
+  <!-- Success and error messages -->
+  <div *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Program code textarea -->
+  <div class="code-editor">
+    <textarea
+      [(ngModel)]="programCode"
+      placeholder="Enter your assembly code here..."
+      rows="20"
+      class="code-textarea"
+    ></textarea>
+  </div>
+
+  <!-- Control buttons -->
+  <div class="editor-controls">
+    <button (click)="loadProgram()" class="btn btn-primary">
+      Load Program
+    </button>
+    <button (click)="loadExampleProgram()" class="btn btn-secondary">
+      Load Example
+    </button>
+    <button (click)="clearEditor()" class="btn btn-danger">
+      Clear Editor
+    </button>
+  </div>
+</div>

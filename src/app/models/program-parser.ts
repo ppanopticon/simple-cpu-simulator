@@ -52,7 +52,7 @@ export class ProgramParser {
       try {
         const instruction = this.parseInstruction(line, program);
         program.addInstruction(instruction);
-      } catch (error) {
+      } catch (error: any) {
         throw new Error(`Error parsing line ${i + 1}: ${error.message}`);
       }
     }

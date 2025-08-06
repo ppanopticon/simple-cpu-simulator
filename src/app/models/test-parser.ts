@@ -50,7 +50,7 @@ export function testProgramParser(): void {
     // The program is now loaded and ready to execute
     // Execution logic would be implemented in the CPU class
 
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error parsing program:', error.message);
   }
 }

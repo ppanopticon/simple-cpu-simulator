@@ -1,0 +1,37 @@
+<div class="registers-visualization">
+  <!-- Format selection buttons -->
+  <div class="format-controls">
+    <span class="format-label">Display format:</span>
+    <div class="format-buttons">
+      <button
+        *ngFor="let format of displayFormats"
+        (click)="changeFormat(format)"
+        [class]="'btn ' + getFormatButtonClass(format)"
+      >
+        {{ format }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Special registers (PC, IR, FLAGS) -->
+  <div class="registers-section">
+    <h3>Special Registers</h3>
+    <div class="registers-list">
+      <div *ngFor="let register of specialRegisters" class="register-item">
+        <div class="register-name">{{ register.name }}</div>
+        <div class="register-value">{{ formatValue(register.value) }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- General purpose registers (R0-R7) -->
+  <div class="registers-section">
+    <h3>General Purpose Registers</h3>
+    <div class="registers-list">
+      <div *ngFor="let register of generalRegisters" class="register-item">
+        <div class="register-name">{{ register.name }}</div>
+        <div class="register-value">{{ formatValue(register.value) }}</div>
+      </div>
+    </div>
+  </div>
+</div>
