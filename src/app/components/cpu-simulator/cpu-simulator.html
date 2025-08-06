@@ -1,32 +1,24 @@
 <div class="cpu-simulator-container">
-  <h1>SimpleCPU Simulator</h1>
-
+  <h1>Informatiklabor: SimpleCPU Simulator</h1>
   <div class="simulator-layout">
+    <div class="control-panel-container">
+      <app-cpu-control-panel [cpuService]="cpuService"></app-cpu-control-panel>
+    </div>
+
+    <div class="settings-panel-container">
+      <app-cpu-settings [cpuService]="cpuService"></app-cpu-settings>
+    </div>
+
     <!-- Left column: Program Editor -->
     <div class="program-editor-container">
       <h2>Program Editor</h2>
       <app-program-editor [cpuService]="cpuService"></app-program-editor>
     </div>
 
-    <!-- Right column: CPU Control Panel and Registers -->
-    <div class="right-column">
-      <!-- CPU Control Panel -->
-      <div class="control-panel-container">
-        <h2>CPU Control</h2>
-        <app-cpu-control-panel [cpuService]="cpuService"></app-cpu-control-panel>
-      </div>
-
-      <!-- Registers Visualization -->
-      <div class="registers-container">
-        <h2>Registers</h2>
-        <app-registers-visualization [cpuService]="cpuService"></app-registers-visualization>
-      </div>
+    <!-- Memory Visualization (full width at bottom) -->
+    <div class="memory-container">
+      <h2>Memory</h2>
+      <app-memory-visualization [cpuService]="cpuService"></app-memory-visualization>
     </div>
-  </div>
-
-  <!-- Memory Visualization (full width at bottom) -->
-  <div class="memory-container">
-    <h2>Memory</h2>
-    <app-memory-visualization [cpuService]="cpuService"></app-memory-visualization>
   </div>
 </div>

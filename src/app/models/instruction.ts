@@ -96,6 +96,17 @@ export class AssembledInstruction {
   }
 
   /**
+   * Setter for the value.
+   *
+   * @param value
+   * @private
+   */
+  private set value(value: number) {
+    this._value = value;
+  }
+
+
+  /**
    * Gets the opcode of the instruction.
    */
   get opcode(): OpCode {
@@ -156,10 +167,6 @@ export class InstructionUtil {
    */
   static getOperandCount(opcode: OpCode): number {
     switch (opcode) {
-      case OpCode.NOP:
-      case OpCode.HALT:
-        return 0;
-
       case OpCode.INC:
       case OpCode.DEC:
       case OpCode.NOT:

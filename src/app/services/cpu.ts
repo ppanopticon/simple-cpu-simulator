@@ -1,19 +1,22 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import {BehaviorSubject, Observable} from 'rxjs';
 import { CPU, Program, CpuState, CpuPhase, Register } from '../models';
 import { ProgramParser } from '../models/program-parser';
+import { DisplayFormat } from '../models/display-format';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CpuService {
-  private cpu: CPU;
 
-  constructor() {
-    this.cpu = new CPU();
-  }
+  /** The {@link CPU} backing this {@link CpuService}. */
+  private cpu: CPU = new CPU();
 
-  // Program loading methods
+  /** The currently active {@link DisplayFormat}. */
+  private _displayFormat = new BehaviorSubject<DisplayFormat>('Decimal');
+
+  constructor() {}
+
 
   /**
    * Loads a program from assembly code text.
@@ -138,6 +141,20 @@ export class CpuService {
    */
   get error(): string | null {
     return this.cpu.error;
+  }
+
+  /**
+   * Gets the current display format value.
+   */
+  get displayFormat(): Observable<DisplayFormat> {
+    return this._displayFormat.asObservable();
+  }
+
+  /**
+   * Sets the current display format value.
+   */
+  public updateDisplayFormat(value: DisplayFormat): void {
+    this._displayFormat.next(value);
   }
 
   /**

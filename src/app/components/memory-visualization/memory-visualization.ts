@@ -2,6 +2,8 @@ import { Component, Input, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CpuService } from '../../services/cpu';
 import { Subscription } from 'rxjs';
+import {NumberFormatPipePipe} from '../../pipes/number-format-pipe';
+import {AssembledInstruction} from '../../models';
 
 interface MemoryCell {
   address: number;
@@ -12,7 +14,7 @@ interface MemoryCell {
 @Component({
   selector: 'app-memory-visualization',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, NumberFormatPipePipe],
   templateUrl: './memory-visualization.html',
   styleUrl: './memory-visualization.css'
 })
@@ -124,14 +126,7 @@ export class MemoryVisualizationComponent implements OnInit, OnDestroy {
     this.jumpToAddress(this.currentPC);
   }
 
-  /**
-   * Formats a number as hexadecimal with padding.
-   *
-   * @param value The number to format
-   * @param padLength The length to pad to
-   * @returns The formatted hexadecimal string
-   */
-  formatHex(value: number, padLength: number = 2): string {
-    return value.toString(16).toUpperCase().padStart(padLength, '0');
+  protected formatInstruction(cell: MemoryCell): string {
+    return AssembledInstruction.fromValue(cell.value).toString();
   }
 }

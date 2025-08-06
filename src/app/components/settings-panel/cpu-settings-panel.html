@@ -1,0 +1,27 @@
+<div class="settings-panel">
+  <h2>Settings</h2>
+  <div class="speed-control">
+    <label for="speed-slider" class="label">Execution Speed:</label>
+    <div class="speed-slider-container">
+      <input type="range" [(ngModel)]="executionSpeed" (change)="updateSpeed()" min="10" max="1000" step="10" class="speed-slider">
+      <span class="speed-value">{{ executionSpeed }} ms</span>
+    </div>
+    <div class="speed-description">
+      <span>Faster</span>
+      <span>Slower</span>
+    </div>
+  </div>
+
+  <br/>
+
+  <div class="format-buttons">
+    <span class="label">Format Style: </span>
+    <div>
+    @for (format of Object.entries(DisplayFormat); track format[1]) {
+      <button (click)="changeFormat(format[1])" [class]="'btn ' + (getFormatButtonClass(format[1]) | async)">
+        {{ format[1] }}
+      </button>
+    }
+    </div>
+  </div>
+</div>

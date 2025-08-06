@@ -1,1 +1,29 @@
 /* You can add global styles to this file, and also import other style files */
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: #444;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+}
+
+h3 {
+  font-size: 1.1em;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #ddd;
+  color: #444;
+}
+
+.panel-container {
+  display: flex;
+  width: 100%;
+}
+
+.spacer {
+  flex-grow: 1;
+}

@@ -1,21 +1,8 @@
 .cpu-simulator-container {
   font-family: Arial, sans-serif;
-  max-width: 1200px;
+  max-width: 1900px;
   margin: 0 auto;
   padding: 20px;
-}
-
-h1 {
-  text-align: center;
-  color: #333;
-  margin-bottom: 20px;
-}
-
-h2 {
-  color: #444;
-  margin-bottom: 10px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid #ddd;
 }
 
 .simulator-layout {
@@ -27,33 +14,34 @@ h2 {
 
 .program-editor-container {
   flex: 1;
-  min-width: 300px;
+  width: 40%;
   background-color: #f9f9f9;
   border-radius: 5px;
-  padding: 15px;
+  padding: 10px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.right-column {
-  flex: 1;
-  min-width: 300px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.control-panel-container,
-.registers-container {
+.control-panel-container{
+  width: 80%;
   background-color: #f9f9f9;
   border-radius: 5px;
-  padding: 15px;
+  padding: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.settings-panel-container{
+  width: 15%;
+  background-color: #f9f9f9;
+  border-radius: 5px;
+  padding: 10px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .memory-container {
+  width: 55%;
   background-color: #f9f9f9;
   border-radius: 5px;
-  padding: 15px;
+  padding: 10px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 

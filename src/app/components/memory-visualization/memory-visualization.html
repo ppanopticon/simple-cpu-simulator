@@ -11,7 +11,7 @@
       </button>
 
       <div class="address-range">
-        Showing addresses: {{ formatHex(startAddress, 4) }} - {{ formatHex(startAddress + displayCount - 1, 4) }}
+        Showing addresses: {{ startAddress | format:((cpuService.displayFormat | async) ?? 'Decimal') }} - {{ (startAddress + displayCount - 1) | format:((cpuService.displayFormat | async) ?? 'Decimal') }}
       </div>
     </div>
 
@@ -25,22 +25,27 @@
     <table class="memory-table">
       <thead>
         <tr>
-          <th>Address</th>
-          <th>Hex</th>
-          <th>Decimal</th>
-          <th>Instruction</th>
+          <th [style.width]="'5%'">PC</th>
+          <th [style.width]="'35%'">Address</th>
+          <th [style.width]="'35%'">Value</th>
+          <th [style.width]="'25%'">Instruction</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let cell of memoryCells" [class.pc-highlight]="cell.isPC">
-          <td class="address-cell">{{ formatHex(cell.address, 4) }}</td>
-          <td class="value-cell">{{ formatHex(cell.value, 8) }}</td>
-          <td class="value-cell">{{ cell.value }}</td>
-          <td class="instruction-cell">
-            <!-- Display instruction if this is code -->
-            <span *ngIf="cell.isPC">Current PC</span>
-          </td>
-        </tr>
+        @for (cell of memoryCells; track cell.address) {
+          <tr [class.pc-highlight]="cell.isPC">
+            <td>
+              @if (cell.isPC) {
+                <span></span>
+              }
+            </td>
+            <td class="address-cell">{{ cell.address | format:((cpuService.displayFormat | async) ?? 'Decimal') }}</td>
+            <td class="value-cell">{{ cell.value | format:((cpuService.displayFormat | async) ?? 'Decimal') }}</td>
+            <td class="instruction-cell">
+              {{ formatInstruction(cell) }}
+            </td>
+          </tr>
+        }
       </tbody>
     </table>
   </div>

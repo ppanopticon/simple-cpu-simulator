@@ -1,88 +1,49 @@
 <div class="cpu-control-panel">
-  <!-- CPU state indicators -->
   <div class="cpu-status">
+    <h2>CPU Control</h2>
+    <!-- Status indicators controls -->
     <div class="status-item">
-      <span class="status-label">State:</span>
-      <span [class]="'status-value ' + getStateClass()">
-        {{ CpuState[cpuState] }}
-      </span>
+    <span [class]="'status-value ' + getStateClass()">
+    {{ CpuState[cpuState] }}
+  </span>
+    </div>
+    <div class="status-item">
+    <span [class]="'status-value ' + getPhaseClass()">
+    {{ CpuPhase[cpuPhase] }}
+  </span>
     </div>
 
-    <div class="status-item">
-      <span class="status-label">Phase:</span>
-      <span [class]="'status-value ' + getPhaseClass()">
-        {{ CpuPhase[cpuPhase] }}
-      </span>
+    <div class="spacer"></div>
+
+    <!-- Execution controls -->
+    <div class="control-buttons">
+      <!-- Run button - disabled if already running -->
+      @if (!isRunning && cpuState === CpuState.READY && cpuPhase === CpuPhase.IDLE) {
+        <button (click)="run()" class="btn btn-success">Run</button>
+      }
+
+      <!-- Resume button - enabled when paused (READY state but not initial state) -->
+      @if (!isRunning && cpuState === CpuState.READY && cpuPhase !== CpuPhase.IDLE) {
+        <button (click)="resume()" class="btn btn-primary">Resume</button>
+      }
+
+      <!-- Pause button - enabled only when running -->
+      @if(isRunning) {
+        <button (click)="pause()" class="btn btn-warning">Pause</button>
+      }
+
+      <!-- Step button - enabled when not running and not halted/error -->
+      @if (!isRunning && cpuState === CpuState.READY && cpuPhase === CpuPhase.IDLE) {
+        <button (click)="step()" class="btn btn-info">Step</button>
+      }
+
+      <!-- Stop button - enabled when not in initial state -->
+      @if(!(cpuState === CpuState.READY && cpuPhase === CpuPhase.IDLE)) {
+        <button (click)="stop()" class="btn btn-danger">Stop</button>
+      }
     </div>
   </div>
-
-  <!-- Execution controls -->
-  <div class="control-buttons">
-    <!-- Run button - disabled if already running -->
-    <button
-      (click)="run()"
-      [disabled]="isRunning || cpuState === CpuState.HALTED || cpuState === CpuState.ERROR"
-      class="btn btn-success"
-    >
-      Run
-    </button>
-
-    <!-- Pause button - enabled only when running -->
-    <button
-      (click)="pause()"
-      [disabled]="!isRunning"
-      class="btn btn-warning"
-    >
-      Pause
-    </button>
-
-    <!-- Resume button - enabled when paused (READY state but not initial state) -->
-    <button
-      (click)="resume()"
-      [disabled]="isRunning || cpuState !== CpuState.READY || cpuPhase === CpuPhase.IDLE"
-      class="btn btn-primary"
-    >
-      Resume
-    </button>
-
-    <!-- Step button - enabled when not running and not halted/error -->
-    <button
-      (click)="step()"
-      [disabled]="isRunning || cpuState === CpuState.HALTED || cpuState === CpuState.ERROR"
-      class="btn btn-info"
-    >
-      Step
-    </button>
-
-    <!-- Stop button - enabled when not in initial state -->
-    <button
-      (click)="stop()"
-      [disabled]="cpuState === CpuState.READY && cpuPhase === CpuPhase.IDLE"
-      class="btn btn-danger"
-    >
-      Stop
-    </button>
-  </div>
-
-  <!-- Speed control -->
-  <div class="speed-control">
-    <label for="speed-slider" class="speed-label">Execution Speed:</label>
-    <div class="speed-slider-container">
-      <input
-        type="range"
-        id="speed-slider"
-        [(ngModel)]="executionSpeed"
-        (change)="updateSpeed()"
-        min="10"
-        max="1000"
-        step="10"
-        class="speed-slider"
-      >
-      <span class="speed-value">{{ executionSpeed }} ms</span>
-    </div>
-    <div class="speed-description">
-      <span>Faster</span>
-      <span>Slower</span>
-    </div>
+  <div>
+    <app-registers-visualization [cpuService]="cpuService"></app-registers-visualization>
   </div>
 </div>

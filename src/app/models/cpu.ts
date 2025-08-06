@@ -258,15 +258,15 @@ export class CPU {
    * @param program An array of assembled instructions
    * @param startAddress The address to start loading the program at (defaults to 0)
    */
-  loadProgram(program: AssembledInstruction[], startAddress: number = 0): void {
+  public loadProgram(program: AssembledInstruction[], startAddress: number = 0): void {
     // Convert the program to an array of numeric values
     const values = program.map(instruction => instruction.value);
 
-    // Load the values into memory
-    this._memory.load(startAddress, values);
-
     // Reset the CPU state
     this.reset();
+
+    // Load the values into memory
+    this._memory.load(startAddress, values);
 
     // Set the program counter to the start address
     this.updatePC(startAddress);
@@ -917,6 +917,7 @@ export class CPU {
 
   /**
    * Starts the CPU execution.
+   *
    * The CPU will execute instructions asynchronously at the configured speed.
    *
    * @returns A promise that resolves when the CPU stops executing

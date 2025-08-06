@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { CpuService } from '../../services/cpu';
 import { CpuState, CpuPhase } from '../../models';
 import { Subscription } from 'rxjs';
+import {RegistersVisualizationComponent} from '../registers-visualization/registers-visualization';
 
 @Component({
   selector: 'app-cpu-control-panel',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RegistersVisualizationComponent],
   templateUrl: './cpu-control-panel.html',
   styleUrl: './cpu-control-panel.css'
 })
@@ -19,8 +20,7 @@ export class CpuControlPanelComponent implements OnInit, OnDestroy {
   cpuState: CpuState = CpuState.READY;
   cpuPhase: CpuPhase = CpuPhase.IDLE;
 
-  // Execution control properties
-  executionSpeed: number = 100; // ms between instruction cycles
+
   isRunning: boolean = false;
 
   // For template access to enum values
@@ -44,9 +44,6 @@ export class CpuControlPanelComponent implements OnInit, OnDestroy {
     this.phaseSubscription = this.cpuService.phaseObservable.subscribe(phase => {
       this.cpuPhase = phase;
     });
-
-    // Initialize execution speed
-    this.executionSpeed = this.cpuService.speed;
   }
 
   ngOnDestroy(): void {
@@ -93,13 +90,6 @@ export class CpuControlPanelComponent implements OnInit, OnDestroy {
    */
   step(): void {
     this.cpuService.step();
-  }
-
-  /**
-   * Updates the CPU execution speed.
-   */
-  updateSpeed(): void {
-    this.cpuService.speed = this.executionSpeed;
   }
 
   /**
