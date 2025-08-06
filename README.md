@@ -26,6 +26,59 @@ The SimpleCPU supports the following instruction categories:
 - **Control Flow Instructions**: JMP, JZ, JNZ, JGT, JLT
 - **Special Instructions**: NOP, HALT
 
+### Assembly Language
+
+The SimpleCPU simulator includes a parser that can load programs from assembly code text. The assembly language syntax is as follows:
+
+- **Instructions**: Instructions follow the format specified in the instruction set. For example, `ADD R0, R1, R2` adds the values in registers R1 and R2 and stores the result in register R0.
+- **Labels**: Labels are defined with a colon (e.g., `loop:`) and can be used as targets for jump instructions (e.g., `JMP loop`).
+- **Comments**: Comments start with a semicolon (e.g., `; This is a comment`) and continue to the end of the line.
+- **Whitespace**: Whitespace (spaces, tabs) is ignored except as a separator between tokens.
+- **Registers**: Registers are specified as R0 through R7 (e.g., `R0`, `R1`, etc.).
+- **Numbers**: Numbers are specified as decimal integers (e.g., `10`, `42`, etc.).
+
+#### Example Assembly Code
+
+```assembly
+; Simple countdown program
+; Counts from 10 down to 0 and stores the result in memory
+
+start:
+  LOADI R0, 10    ; Load the value 10 into register R0
+  LOADI R1, 0     ; Initialize counter in R1
+  LOADI R2, 100   ; Memory address to store the result
+
+loop:
+  STORE R0, R2    ; Store the current value in memory
+  INC R2          ; Increment memory address
+  INC R1          ; Increment counter
+  DEC R0          ; Decrement value
+  JNZ loop        ; If R0 is not zero, jump back to loop
+  
+  STORE R1, 200   ; Store the final counter value at address 200
+  HALT            ; Stop execution
+```
+
+#### Using the Program Parser
+
+The SimpleCPU simulator includes a `ProgramParser` class that can parse assembly code text into a `Program` object. Here's how to use it:
+
+```typescript
+import { ProgramParser, CPU } from './models';
+
+// Parse assembly code into a Program object
+const program = ProgramParser.parseProgram(assemblyCode, 'My Program');
+
+// Alternatively, use the static method added to the Program class
+// const program = (Program as any).fromAssemblyCode(assemblyCode, 'My Program');
+
+// Create a CPU and load the program
+const cpu = new CPU();
+cpu.loadProgram(program.assemble());
+
+// The program is now loaded and ready to execute
+```
+
 ## Development server
 
 To start a local development server, run:
